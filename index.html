@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayfare - Solo Trip: Self-Discovery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* BASE STYLES */
+        body {
+            font-family: 'Open Sans', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* --- THEME OVERRIDES: SOLO TRIP / DISCOVERY --- */
+        
+        /* 1. Background (Light Blue with Blue Blossoms) */
+        .background-pattern-solo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Light Blue Base Color */
+            background-color: #e3f2fd; /* Very light, soft blue */
+            /* Blue Blossom/Floral Pattern */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 100 100"><path fill="%23bbdefb" d="M50 0C37.5 0 25 12.5 25 25c0 10 7.5 17.5 15 20s10 7.5 10 15c0 10 7.5 17.5 15 17.5 12.5 0 25-12.5 25-25C90 45 82.5 37.5 75 35s-10-7.5-10-15C65 10 57.5 0 50 0zM50 85c-12.5 0-25 12.5-25 25 0 10 7.5 17.5 15 20s10 7.5 10 15c0 10 7.5 17.5 15 17.5 12.5 0 25-12.5 25-25 0-10-7.5-17.5-15-20s-10-7.5-10-15c0-10-7.5-17.5-15-17.5z"/><path fill="%2390caf9" d="M30 40c0-10 7.5-17.5 15-17.5 12.5 0 25 12.5 25 25 0 10-7.5 17.5-15 17.5-10 0-17.5-7.5-17.5-15z"/></svg>');
+            background-size: 80px 80px;
+            opacity: 0.7;
+            z-index: -2; 
+        }
+
+        /* 2. Main Content Box Container (Box of Self-Contained Focus) */
+        .main-wrapper.box-container {
+            max-width: 1200px;
+            margin: 50px auto; 
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.98); /* Near opaque white box */
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            min-height: 85vh; 
+            box-sizing: border-box;
+        }
+
+        /* 3. Navbar Styling (Clean and professional) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #2196f330; /* Light blue separator */
+        }
+
+        .logo a {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2196f3; /* Main Blue */
+            text-decoration: none;
+        }
+
+        .navbar nav a {
+            margin-left: 20px;
+            color: #444;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .navbar nav a:hover {
+            color: #1565c0; /* Darker blue on hover */
+        }
+
+        /* 4. Content Card Styling */
+        .content-card {
+            background-color: #fff; 
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); 
+        }
+
+        .page-title {
+            font-size: 2.6em;
+            color: #1976d2; /* Deep Blue for focus */
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .page-icon {
+            /* Using a Compass Icon for discovery/direction */
+            font-size: 3.5em;
+            color: #4fc3f7; /* Sky Blue */
+            margin-bottom: 15px;
+        }
+
+        .page-intro {
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+
+        /* --- DESTINATION BOXES STYLING --- */
+        .destinations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .destination-box {
+            background-color: #fff; 
+            border-radius: 10px;
+            padding: 25px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #2196f31a; /* Very light blue border */
+        }
+
+        /* Hover Effect: BRIGHT BLUE GLOW (as requested) */
+        .destination-box:hover {
+            transform: translateY(-6px) scale(1.02); /* Pop up slightly */
+            /* Bright Blue Glow effect */
+            box-shadow: 
+                0 0 20px rgba(33, 150, 243, 0.9), /* Bright Blue Glow */
+                0 12px 25px rgba(0, 0, 0, 0.2); /* Standard Shadow */
+            border-color: #2196f3; /* Solid Blue border on hover */
+        }
+
+        .box-title {
+            font-size: 1.7em;
+            color: #1976d2; /* Deep Blue */
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .box-location {
+            font-size: 1em;
+            color: #4fc3f7; /* Sky Blue */
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .box-description {
+            font-size: 0.95em;
+            color: #666;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="background-pattern-solo"></div>
+    
+    <div class="main-wrapper box-container">
+        <header class="navbar">
+            <div class="logo"><a href="index.html">Wayfare.</a></div>
+            <nav>
+                <a href="#">Back to Categories</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <div class="content-card destination-header solo-card">
+            <i class="fas fa-compass page-icon"></i>
+            <h1 class="page-title">Solo Trip: The Journey of Self-Discovery</h1>
+            <p class="page-intro">
+                Embrace the freedom of traveling alone. These destinations offer safety, profound cultural experiences, and space for reflection.
+            </p>
+        </div>
+
+        <div class="destinations-container">
+            
+            <div class="destination-box" data-destination="himachal">
+                <h3 class="box-title">Himachal Pradesh (e.g., Kasol)</h3>
+                <p class="box-location"><i class="fas fa-map-marker-alt"></i> India</p>
+                <p class="box-description">Safe, scenic environment for quiet treks, mountain views, and deep self-discovery.</p>
+            </div>
+
+            <div class="destination-box" data-destination="kyoto">
+                <h3 class="box-title">Kyoto</h3>
+                <p class="box-location"><i class="fas fa-map-marker-alt"></i> Japan (Abroad)</p>
+                <p class="box-description">Extremely safe city with efficient public transport and historical sites for reflection.</p>
+            </div>
+
+            <div class="destination-box" data-destination="goa">
+                <h3 class="box-title">Goa</h3>
+                <p class="box-location"><i class="fas fa-map-marker-alt"></i> India</p>
+                <p class="box-description">Laid-back atmosphere, easy to meet other travelers, and scenic beaches perfect for unwinding.</p>
+            </div>
+
+            <div class="destination-box" data-destination="iceland">
+                <h3 class="box-title">Iceland</h3>
+                <p class="box-location"><i class="fas fa-map-marker-alt"></i> Europe (Abroad)</p>
+                <p class="box-description">Stunning natural landscapes, highly safe, and perfect for self-drive road trips and solitude.</p>
+            </div>
+
+            <div class="destination-box" data-destination="maldives">
+                <h3 class="box-title">Maldives</h3>
+                <p class="box-location"><i class="fas fa-map-marker-alt"></i> Indian Ocean (Abroad)</p>
+                <p class="box-description">Luxury wellness resorts and private water villas, perfect for a solitary reset and pampering.</p>
+            </div>
+            
+            <div class="destination-box" data-destination="vienna">
+                <h3 class="box-title">Vienna</h3>
+                <p class="box-location"><i class="fas fa-map-marker-alt"></i> Austria (Abroad)</p>
+                <p class="box-description">A city of culture and music, easy to navigate, with plenty of safe cafes for quiet contemplation.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.destination-box').forEach(box => {
+            box.addEventListener('click', function() {
+                const destination = this.getAttribute('data-destination');
+                alert(`Starting a journey of self-discovery to: ${destination.toUpperCase()}!`);
+                // window.location.href = `details.html?dest=${destination}`; 
+            });
+        });
+    </script>
+</body>
+</html>
